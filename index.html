@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Family Web Shield - Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, Segoe UI, Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 18px; margin-top: 32px; }
+  code { background: #f4f5f7; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+  .updated { color: #666; font-size: 14px; }
+  ul { padding-left: 22px; }
+</style>
+</head>
+<body>
+<h1>Family Web Shield - Privacy Policy</h1>
+<p class="updated">Last updated: <!-- UPDATE THIS DATE BEFORE PUBLISHING --> 2026-07-06</p>
+
+<p>Family Web Shield is a parental-control browser extension for Google Chrome. Its single
+purpose is to block adult content automatically and let a parent manually block or exclude
+specific websites, with password-protected settings.</p>
+
+<h2>We do not collect, transmit, or sell any data</h2>
+<p>Family Web Shield does not have a server, does not use analytics, does not use advertising,
+and does not send any information anywhere over the network. Every piece of data the extension
+stores lives only in your own browser, on your own device, using Chrome's built-in local storage
+(<code>chrome.storage.local</code>). Nothing described below ever leaves your computer.</p>
+
+<h2>What is stored locally, and why</h2>
+<ul>
+  <li><strong>Your custom block list and exclude list</strong> (domains you've added, plus an
+  optional note and the date added) - so the extension can enforce them.</li>
+  <li><strong>Your settings password</strong> - stored only as a salted PBKDF2-SHA256 hash
+  (210,000 iterations), never in plain text, and never transmitted anywhere. We cannot see or
+  recover your password.</li>
+  <li><strong>An activity log</strong> of blocked attempts (domain, timestamp, and which list
+  caught it) - kept locally so you can review it, and cleared whenever you choose to clear it.</li>
+  <li><strong>Whether protection is currently enabled</strong> - a simple on/off state.</li>
+</ul>
+<p>The built-in adult-content detection list is bundled with the extension at install/update time
+(it is a curated, published data file, not something fetched from a remote server at runtime) and
+is not personal data of any kind.</p>
+
+<h2>Why the extension asks for the permissions it does</h2>
+<ul>
+  <li><strong>declarativeNetRequest / host access</strong> - required to block or redirect
+  navigation to adult-content and parent-blocked domains, and to show the informational blocked
+  page. This does not let the extension read or collect your browsing history; Chrome evaluates
+  these rules internally.</li>
+  <li><strong>storage</strong> - to save the settings described above, locally.</li>
+  <li><strong>webNavigation</strong> - used only to determine, at the moment a site is blocked,
+  which domain and which rule caused it, so the blocked page and activity log can show accurate
+  information. This is not used to record or transmit general browsing activity anywhere.</li>
+  <li><strong>nativeMessaging</strong> - used solely for an optional, password-gated removal flow
+  that also requires a Windows administrator's approval on the local machine. It is not used for
+  any other communication, and nothing is sent over the network by it - it talks to a local
+  helper program on the same computer.</li>
+  <li><strong>management</strong> - used only so the extension can complete its own removal after
+  the password-gated flow above succeeds.</li>
+</ul>
+
+<h2>Optional removal-lock feature</h2>
+<p>Family Web Shield can optionally be locked in place using Chrome's own enterprise policy
+feature, applied by the parent as a separate, explicit, optional step on their own machine (see
+the project's documentation for details). This is a standard, Google-supported administrative
+feature - the same one IT departments use - and is never configured automatically by the
+extension itself. Without this optional step, Family Web Shield behaves as a completely normal,
+freely removable Chrome extension.</p>
+
+<h2>Children's privacy</h2>
+<p>Family Web Shield does not collect personal information from anyone, including children. All
+data described above stays on the local device where the extension is installed.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the updated version will be posted at this same URL with a new "last
+updated" date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy can be sent to: <!-- REPLACE WITH YOUR PUBLIC CONTACT EMAIL -->
+<code>sarfaraz.dalawai@gmail.com</code></p>
+
+</body>
+</html>
